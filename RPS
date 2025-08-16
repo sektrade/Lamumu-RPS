@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Taş Kağıt Makas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #sonuc {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Taş Kağıt Makas Oyunu</h1>
+  <p>Birini seç:</p>
+  <button onclick="oyna('taş')">🪨 Taş</button>
+  <button onclick="oyna('kağıt')">📄 Kağıt</button>
+  <button onclick="oyna('makas')">✂️ Makas</button>
+
+  <div id="sonuc"></div>
+
+  <script>
+    function oyna(oyuncuSecimi) {
+      const secenekler = ["taş", "kağıt", "makas"];
+      const bilgisayarSecimi = secenekler[Math.floor(Math.random() * 3)];
+      
+      let mesaj = `Sen: ${oyuncuSecimi} <br> Bilgisayar: ${bilgisayarSecimi} <br>`;
+      
+      if (oyuncuSecimi === bilgisayarSecimi) {
+        mesaj += "⚖️ Berabere!";
+      } else if (
+        (oyuncuSecimi === "taş" && bilgisayarSecimi === "makas") ||
+        (oyuncuSecimi === "kağıt" && bilgisayarSecimi === "taş") ||
+        (oyuncuSecimi === "makas" && bilgisayarSecimi === "kağıt")
+      ) {
+        mesaj += "🎉 Kazandın!";
+      } else {
+        mesaj += "😢 Kaybettin!";
+      }
+
+      document.getElementById("sonuc").innerHTML = mesaj;
+    }
+  </script>
+</body>
+</html>
